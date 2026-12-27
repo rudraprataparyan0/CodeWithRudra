@@ -1,4 +1,4 @@
-```javascript
+
 import { auth, db } from "./firebase.js";
 
 import {
@@ -16,10 +16,8 @@ import {
 
 const loginForm = document.getElementById("loginForm");
 const signupForm = document.getElementById("signupForm");
-
 const showSignup = document.getElementById("showSignup");
 const showLogin = document.getElementById("showLogin");
-
 const authMessage = document.getElementById("authMessage");
 
 const formTitle = document.getElementById("formTitle");
@@ -33,35 +31,30 @@ function showMessage(message, isError = false) {
 function openLogin() {
     loginForm.classList.remove("hidden");
     signupForm.classList.add("hidden");
-
     formTitle.textContent = "Welcome Back!";
     formSubtitle.textContent = "Login to continue learning.";
-
     showMessage("");
 }
 
 function openSignup() {
     loginForm.classList.add("hidden");
     signupForm.classList.remove("hidden");
-
     formTitle.textContent = "Create Account";
     formSubtitle.textContent = "Join CodeWithRudra today.";
-
     showMessage("");
 }
 
-showSignup.addEventListener("click", function(event) {
+showSignup.addEventListener("click", (event) => {
     event.preventDefault();
     openSignup();
 });
 
-showLogin.addEventListener("click", function(event) {
+showLogin.addEventListener("click", (event) => {
     event.preventDefault();
     openLogin();
 });
 
-// Student Registration
-signupForm.addEventListener("submit", async function(event) {
+signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const name = document.getElementById("signupName").value.trim();
@@ -85,31 +78,26 @@ signupForm.addEventListener("submit", async function(event) {
     }
 
     try {
-        const result = await createUserWithEmailAndPassword(
-            auth,
-            email,
-            password
-        );
+        const result = await createUserWithEmailAndPassword(auth, email, password);
 
         await setDoc(doc(db, "students", result.user.uid), {
-            name: name,
+            name,
             email: result.user.email,
             createdAt: serverTimestamp()
         });
 
         signupForm.reset();
-        showMessage("Account created successfully! Please login.");
         await signOut(auth);
         openLogin();
+        showMessage("Account created successfully! Please login.");
 
     } catch (error) {
-        console.error(error);
+        console.error("Registration error:", error);
         showMessage(error.message, true);
     }
 });
 
-// Student Login
-loginForm.addEventListener("submit", async function(event) {
+loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const email = document.getElementById("loginEmail").value.trim().toLowerCase();
@@ -117,20 +105,15 @@ loginForm.addEventListener("submit", async function(event) {
 
     try {
         await signInWithEmailAndPassword(auth, email, password);
-
-        loginForm.reset();
         window.location.href = "dashboard.html";
-
     } catch (error) {
-        console.error(error);
+        console.error("Login error:", error);
         showMessage("Incorrect email or password.", true);
     }
 });
 
-// Check existing Firebase session
-onAuthStateChanged(auth, function(user) {
+onAuthStateChanged(auth, (user) => {
     if (user) {
-        // Already logged in
+        console.log("Student session active:", user.email);
     }
 });
-```
