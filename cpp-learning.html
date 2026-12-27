@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ Learning | CodeWithRudra</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#f1f5f9;
+    color:#172033;
+    font-family:Arial,sans-serif;
+}
+
+.header{
+    background:#172554;
+    color:white;
+    padding:18px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.header a{
+    color:white;
+    text-decoration:none;
+}
+
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#60a5fa}
+
+.layout{
+    display:grid;
+    grid-template-columns:270px 1fr;
+    gap:20px;
+    padding:20px;
+}
+
+.sidebar{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    height:calc(100vh - 105px);
+    overflow-y:auto;
+    position:sticky;
+    top:10px;
+}
+
+.sidebar h3{color:#2563eb}
+
+.chapter{
+    display:block;
+    width:100%;
+    padding:12px;
+    margin:7px 0;
+    border:0;
+    border-radius:7px;
+    background:#eff6ff;
+    text-align:left;
+    cursor:pointer;
+    color:#172033;
+    font-size:14px;
+}
+
+.chapter.active,.chapter:hover{
+    background:#2563eb;
+    color:white;
+}
+
+.content{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    min-height:80vh;
+}
+
+.content h1{color:#1d4ed8}
+.content h2{color:#2563eb}
+.content p,.content li{line-height:1.8}
+
+.lesson-box{
+    background:#eff6ff;
+    padding:20px;
+    margin:20px 0;
+    border-radius:10px;
+}
+
+pre{
+    background:#172033;
+    color:#fff;
+    padding:18px;
+    border-radius:9px;
+    overflow-x:auto;
+    line-height:1.6;
+}
+
+.output{
+    background:#ecfdf5;
+    padding:15px;
+    border-left:4px solid #16a34a;
+    border-radius:7px;
+}
+
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:25px;
+}
+
+.nav-btn{
+    background:#2563eb;
+    color:white;
+    border:0;
+    padding:12px 20px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.nav-btn:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+@media(max-width:750px){
+    .layout{grid-template-columns:1fr;padding:10px}
+    .sidebar{height:auto;position:static}
+    .content{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="program-explorer.html" class="logo">
+        CodeWith<span>Rudra</span>
+    </a>
+    <a href="program-explorer.html">← Back to Explorer</a>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h3>📘 C++ Chapters</h3>
+    <div id="chapterList"></div>
+</aside>
+
+<main class="content">
+
+    <h1 id="title">Learn C++ Programming</h1>
+    <p id="description">
+        Welcome to the complete C++ programming course.
+    </p>
+
+    <div id="lessonContent"></div>
+
+
+<div style="text-align:center; margin:25px 0;">
+
+    <button id="completeCourseBtn" class="nav-btn">
+        Mark C++ as Completed ✓
+    </button>
+
+    <p id="completionMessage"
+       style="color:green; font-weight:bold;">
+    </p>
+
+</div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="previous">← Previous</button>
+        <button class="nav-btn" id="next">Next →</button>
+    </div>
+
+</main>
+</div>
+
+<script>
+const lessons = [
+{
+title:"Introduction to C++",
+description:"C++ Programming का परिचय",
+content:`
+<div class="lesson-box">
+<h2>What is C++?</h2>
+<p>C++ is a powerful general-purpose programming language.</p>
+<p>C++ एक programming language है जिसका उपयोग software,
+games और applications बनाने में किया जाता है।</p>
+</div>
+
+<h2>Features of C++</h2>
+<ul>
+<li>Object Oriented Programming</li>
+<li>Fast Execution</li>
+<li>Portable Language</li>
+<li>Rich Library Support</li>
+<li>Supports Functions and Classes</li>
+</ul>
+
+<h2>Uses of C++</h2>
+<ul>
+<li>Game Development</li>
+<li>Software Development</li>
+<li>Operating Systems</li>
+<li>Desktop Applications</li>
+</ul>`
+},
+{
+title:"First C++ Program",
+description:"आपका पहला C++ Program",
+content:`
+<h2>Hello World Program</h2>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+    cout << "Hello World!";
+    return 0;
+}</code></pre>
+
+<h2>Explanation</h2>
+<ul>
+<li>iostream: Input और Output के लिए।</li>
+<li>main(): Program यहीं से शुरू होता है।</li>
+<li>cout: Screen पर output दिखाता है।</li>
+<li>return 0: Program सफलतापूर्वक समाप्त हुआ।</li>
+</ul>
+
+<h2>Output</h2>
+<div class="output">Hello World!</div>`
+},
+{
+title:"Variables",
+description:"C++ Variables",
+content:`
+<h2>What is a Variable?</h2>
+<p>Variable एक नामित स्थान है जिसमें data store किया जाता है।</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main(){
+    string name = "Rudra";
+    int age = 18;
+
+    cout << name << endl;
+    cout << age;
+
+    return 0;
+}</code></pre>
+<h2>Output</h2>
+<div class="output">Rudra<br>18</div>`
+},
+{
+title:"Data Types",
+description:"C++ Data Types",
+content:`
+<h2>Types of Data</h2>
+<ul>
+<li>int – Integer numbers</li>
+<li>float – Decimal numbers</li>
+<li>double – More precision decimal numbers</li>
+<li>char – Single character</li>
+<li>bool – True or False</li>
+<li>string – Text</li>
+</ul>
+<pre><code>int age = 18;
+float marks = 85.5;
+char grade = 'A';
+bool passed = true;
+string name = "Rudra";</code></pre>`
+},
+{
+title:"Operators",
+description:"C++ Operators",
+content:`
+<h2>Types of Operators</h2>
+<ul>
+<li>Arithmetic: +, -, *, /, %</li>
+<li>Relational: ==, !=, >, <</li>
+<li>Logical: &&, ||, !</li>
+<li>Assignment: =, +=, -=</li>
+<li>Increment: ++</li>
+</ul>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+    int a=10, b=5;
+    cout << a+b << endl;
+    cout << a*b;
+    return 0;
+}</code></pre>
+<h2>Output</h2>
+<div class="output">15<br>50</div>`
+},
+{
+title:"If Else",
+description:"Conditional Statements",
+content:`
+<h2>If Else Statement</h2>
+<p>Condition के आधार पर अलग-अलग code चलाने के लिए if-else का उपयोग होता है।</p>
+<pre><code>int marks=75;
+
+if(marks >= 33){
+    cout << "Pass";
+}
+else{
+    cout << "Fail";
+}</code></pre>
+<h2>Output</h2>
+<div class="output">Pass</div>`
+},
+{
+title:"Loops",
+description:"For, While and Do While",
+content:`
+<h2>For Loop</h2>
+<p>एक ही code को बार-बार चलाने के लिए loop का उपयोग होता है।</p>
+<pre><code>for(int i=1; i<=5; i++){
+    cout << i << endl;
+}</code></pre>
+<h2>Output</h2>
+<div class="output">1<br>2<br>3<br>4<br>5</div>
+<h2>Other Loops</h2>
+<ul>
+<li>While Loop</li>
+<li>Do While Loop</li>
+<li>For Loop</li>
+</ul>`
+},
+{
+title:"Functions",
+description:"Functions in C++",
+content:`
+<h2>What is Function?</h2>
+<p>Function code का एक reusable block होता है।</p>
+<pre><code>void greet(){
+    cout << "Hello Rudra!";
+}
+
+int main(){
+    greet();
+    return 0;
+}</code></pre>
+<h2>Output</h2>
+<div class="output">Hello Rudra!</div>`
+},
+{
+title:"Arrays",
+description:"Arrays in C++",
+content:`
+<h2>What is Array?</h2>
+<p>Array एक ही data type के multiple values store करता है।</p>
+<pre><code>int numbers[5]={10,20,30,40,50};
+
+cout << numbers[0];</code></pre>
+<h2>Output</h2>
+<div class="output">10</div>`
+},
+{
+title:"Pointers",
+description:"Pointers in C++",
+content:`
+<h2>What is Pointer?</h2>
+<p>Pointer एक ऐसा variable है जो दूसरे variable का memory address store करता है।</p>
+<pre><code>int a=10;
+int *ptr=&a;
+
+cout << *ptr;</code></pre>
+<h2>Output</h2>
+<div class="output">10</div>`
+},
+{
+title:"Object Oriented Programming",
+description:"OOP Concepts",
+content:`
+<h2>OOP Concepts</h2>
+<ul>
+<li>Class</li>
+<li>Object</li>
+<li>Inheritance</li>
+<li>Polymorphism</li>
+<li>Encapsulation</li>
+<li>Abstraction</li>
+</ul>
+<h2>Class Example</h2>
+<pre><code>class Student{
+public:
+    string name = "Rudra";
+};</code></pre>`
+},
+{
+title:"Practice Questions",
+description:"Test Your Knowledge",
+content:`
+<h2>Important Questions</h2>
+<ol>
+<li>What is C++?</li>
+<li>Which header is used for cout?</li>
+<li>What is a variable?</li>
+<li>Name five data types.</li>
+<li>What is a loop?</li>
+<li>What is a function?</li>
+<li>What is a pointer?</li>
+<li>What is a class?</li>
+</ol>
+
+<h2>Practice Exercise</h2>
+<p>1. Write a program to add two numbers.</p>
+<p>2. Write a program to print numbers from 1 to 10.</p>
+<p>3. Write a program to check even or odd.</p>`
+}
+];
+
+let current=0;
+
+const SESSION_KEY = "codewithrudra_demo_session";
+const PROGRESS_KEY = "codewithrudra_course_progress";
+
+const completeButton = document.getElementById("completeCourseBtn");
+const completionMessage = document.getElementById("completionMessage");
+
+function getCurrentEmail() {
+    const data =
+        sessionStorage.getItem(SESSION_KEY) ||
+        localStorage.getItem(SESSION_KEY);
+
+    if (!data) return null;
+
+    try {
+        const session = JSON.parse(data);
+
+        if (typeof session === "string") {
+            return session.includes("@") ? session.toLowerCase() : null;
+        }
+
+        return (
+            session?.email ||
+            session?.user?.email ||
+            session?.currentUser?.email ||
+            null
+        )?.toLowerCase();
+
+    } catch (error) {
+        return data.includes("@") ? data.toLowerCase() : null;
+    }
+}
+
+const currentEmail = getCurrentEmail();
+
+function getProgress() {
+    try {
+        return JSON.parse(
+            localStorage.getItem(PROGRESS_KEY) || "{}"
+        );
+    } catch (error) {
+        return {};
+    }
+}
+
+function showCompletedStatus() {
+    completeButton.disabled = true;
+    completeButton.textContent = "C++ Course Completed ✓";
+    completionMessage.textContent = "C++ Course Completed Successfully!";
+}
+
+if (!currentEmail) {
+    completeButton.textContent = "Please Login First";
+    completeButton.disabled = true;
+} else {
+    const progress = getProgress();
+
+    if (progress[currentEmail]?.["C++"] === true) {
+        showCompletedStatus();
+    }
+}
+
+completeButton.addEventListener("click", function() {
+
+    if (!currentEmail) {
+        alert("Please Login First!");
+        window.location.href = "auth.html";
+        return;
+    }
+
+    const progress = getProgress();
+
+    if (!progress[currentEmail]) {
+        progress[currentEmail] = {};
+    }
+
+    progress[currentEmail]["C++"] = true;
+
+    localStorage.setItem(
+        PROGRESS_KEY,
+        JSON.stringify(progress)
+    );
+
+    showCompletedStatus();
+
+    alert("Congratulations! C++ Course Completed!");
+});
+
+const chapterList=document.getElementById("chapterList");
+const title=document.getElementById("title");
+const description=document.getElementById("description");
+const lessonContent=document.getElementById("lessonContent");
+
+function loadLesson(index){
+    current=index;
+    const lesson=lessons[index];
+
+    title.textContent=lesson.title;
+    description.textContent=lesson.description;
+    lessonContent.innerHTML=lesson.content;
+
+    document.querySelectorAll(".chapter").forEach((btn,i)=>{
+        btn.classList.toggle("active",i===index);
+    });
+
+    document.getElementById("previous").disabled=index===0;
+    document.getElementById("next").disabled=index===lessons.length-1;
+}
+
+lessons.forEach((lesson,index)=>{
+    const button=document.createElement("button");
+    button.className="chapter";
+    button.textContent=(index+1)+". "+lesson.title;
+    button.onclick=()=>loadLesson(index);
+    chapterList.appendChild(button);
+});
+
+document.getElementById("previous").onclick=()=>{
+    if(current>0) loadLesson(current-1);
+};
+
+document.getElementById("next").onclick=()=>{
+    if(current<lessons.length-1) loadLesson(current+1);
+};
+
+loadLesson(0);
+</script>
+
+</body>
+</html>

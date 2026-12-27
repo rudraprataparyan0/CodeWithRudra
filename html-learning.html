@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HTML Learning | CodeWithRudra</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.auth-body {
+            display: block;
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 100%;
+            margin: 20px auto;
+            padding: 35px;
+        }
+
+        .lesson-box {
+            background: #f4f7fb;
+            color: #172033;
+            padding: 22px;
+            border-radius: 12px;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .lesson-box pre {
+            background: #172033;
+            color: white;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .lesson-box h2 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .lesson-box p {
+            line-height: 1.8;
+        }
+
+        .complete-btn {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+
+        .complete-btn:hover {
+            background: #15803d;
+        }
+
+        #completionMessage {
+            color: #16a34a;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            body.auth-body {
+                padding: 10px;
+            }
+
+            .auth-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+
+        <a href="program-explorer.html" class="logo auth-logo">
+            CodeWith<span>Rudra</span>
+        </a>
+
+        <div class="auth-card">
+
+            <div class="dashboard-icon">🌐</div>
+
+            <span class="tag">HTML COURSE</span>
+
+            <h1>Learn HTML</h1>
+            <p>Learn HTML from Basic to Advanced.</p>
+
+            <div class="lesson-box">
+                <h2>Lesson 1: Introduction to HTML</h2>
+                <p>
+                    HTML stands for HyperText Markup Language.
+                    It is used to create the structure of web pages.
+                </p>
+            </div>
+
+            <div class="lesson-box">
+                <h2>Lesson 2: Basic HTML Structure</h2>
+
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p&gt;Welcome to HTML&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <div class="lesson-box">
+                <h2>Lesson 3: HTML Tags</h2>
+                <p>
+                    HTML tags are used to define different elements.
+                </p>
+                <p><strong>Examples:</strong></p>
+                <ul>
+                    <li>&lt;h1&gt; – Heading</li>
+                    <li>&lt;p&gt; – Paragraph</li>
+                    <li>&lt;a&gt; – Link</li>
+                    <li>&lt;img&gt; – Image</li>
+                    <li>&lt;button&gt; – Button</li>
+                </ul>
+            </div>
+
+            <div class="lesson-box">
+                <h2>Lesson 4: HTML Attributes</h2>
+                <p>
+                    Attributes provide extra information about HTML elements.
+                </p>
+
+                <pre><code>&lt;a href="https://example.com"&gt;
+    Visit Website
+&lt;/a&gt;</code></pre>
+            </div>
+
+            <div class="lesson-box">
+                <h2>Lesson 5: Practice</h2>
+                <p>1. What is the full form of HTML?</p>
+                <p>2. Which tag is used for a paragraph?</p>
+                <p>3. Which tag is used for the largest heading?</p>
+                <p>4. What is the use of the href attribute?</p>
+            </div>
+
+            <!-- Course Completion -->
+            <button
+                type="button"
+                class="complete-btn"
+                id="completeCourseBtn">
+                Mark HTML as Completed
+            </button>
+
+            <p id="completionMessage"></p>
+
+            <button class="logout-btn"
+                onclick="window.location.href='program-explorer.html'">
+                ← Back to Programming Explorer
+            </button>
+
+            <button class="logout-btn"
+                onclick="window.location.href='dashboard.html'">
+                Go to Student Dashboard →
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        const SESSION_KEY = "codewithrudra_demo_session";
+        const PROGRESS_KEY = "codewithrudra_course_progress";
+
+        const completeBtn = document.getElementById("completeCourseBtn");
+        const message = document.getElementById("completionMessage");
+
+        const currentEmail = sessionStorage.getItem(SESSION_KEY);
+
+        function getProgress() {
+            try {
+                return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {};
+            } catch {
+                return {};
+            }
+        }
+
+        function checkCompletion() {
+            if (!currentEmail) {
+                message.textContent = "Please login first.";
+                completeBtn.disabled = true;
+                return;
+            }
+
+            const allProgress = getProgress();
+            const studentProgress = allProgress[currentEmail] || {};
+
+            if (studentProgress["HTML"] === true) {
+                message.textContent = "HTML Course Completed! ✓";
+                completeBtn.textContent = "HTML Completed ✓";
+                completeBtn.disabled = true;
+            }
+        }
+
+        completeBtn.addEventListener("click", function() {
+
+            if (!currentEmail) {
+                alert("Please login first!");
+                window.location.href = "auth.html";
+                return;
+            }
+
+            const allProgress = getProgress();
+
+            if (!allProgress[currentEmail]) {
+                allProgress[currentEmail] = {};
+            }
+
+            allProgress[currentEmail]["HTML"] = true;
+
+            localStorage.setItem(
+                PROGRESS_KEY,
+                JSON.stringify(allProgress)
+            );
+
+            message.textContent = "Congratulations! HTML Course Completed! ✓";
+
+            completeBtn.textContent = "HTML Completed ✓";
+            completeBtn.disabled = true;
+
+            alert("HTML Course completed successfully!");
+
+        });
+
+        checkCompletion();
+    </script>
+
+</body>
+</html>

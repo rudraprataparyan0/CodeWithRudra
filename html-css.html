@@ -1,0 +1,188 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & CSS Course | CodeWithRudra</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .learning-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .lesson-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .lesson-card h3 {
+            color: #2563eb;
+        }
+
+        .lesson-card button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .lesson-card button:disabled {
+            background: #198754;
+            cursor: default;
+        }
+
+        .lesson-code {
+            background: #172033;
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .course-progress {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body class="auth-body">
+
+<div class="learning-container">
+
+    <a href="index.html" class="logo">
+        CodeWith<span>Rudra</span>
+    </a>
+
+    <h1>🌐 HTML & CSS Course</h1>
+
+    <p>Learn Website Development from Beginner to Advanced.</p>
+
+    <div class="course-progress">
+        <h3>My Course Progress</h3>
+        <progress id="lessonProgress" value="0" max="3"></progress>
+        <p id="progressText">0 of 3 Lessons Completed</p>
+    </div>
+
+    <div class="lesson-card">
+        <h3>Lesson 1: Introduction to HTML</h3>
+        <p>HTML is used to create the structure of a website.</p>
+
+        <h4>Example:</h4>
+
+        <pre class="lesson-code">&lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;p&gt;My First Website&lt;/p&gt;</pre>
+
+        <button onclick="completeLesson(1)" id="lesson1">
+            Mark as Complete
+        </button>
+    </div>
+
+    <div class="lesson-card">
+        <h3>Lesson 2: HTML Elements and Tags</h3>
+        <p>Learn headings, paragraphs, links and images.</p>
+
+        <h4>Example:</h4>
+
+        <pre class="lesson-code">&lt;h1&gt;My Website&lt;/h1&gt;
+&lt;p&gt;Welcome to my website&lt;/p&gt;
+&lt;a href="#"&gt;Click Here&lt;/a&gt;</pre>
+
+        <button onclick="completeLesson(2)" id="lesson2">
+            Mark as Complete
+        </button>
+    </div>
+
+    <div class="lesson-card">
+        <h3>Lesson 3: Introduction to CSS</h3>
+        <p>CSS is used to design and style web pages.</p>
+
+        <h4>Example:</h4>
+
+        <pre class="lesson-code">h1 {
+    color: blue;
+    font-size: 30px;
+}</pre>
+
+        <button onclick="completeLesson(3)" id="lesson3">
+            Mark as Complete
+        </button>
+    </div>
+
+    <div class="lesson-card">
+        <h3>🎯 Course Goal</h3>
+        <p>Learn HTML and CSS and create your first website.</p>
+        <a href="dashboard.html">← Back to Dashboard</a>
+    </div>
+
+</div>
+
+<script>
+const SESSION_KEY = "codewithrudra_demo_session";
+const email = sessionStorage.getItem(SESSION_KEY);
+
+if (!email) {
+    window.location.href = "auth.html";
+}
+
+const STORAGE_KEY = "codewithrudra_html_css_progress";
+
+function getProgress() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch {
+        return {};
+    }
+}
+
+let progress = getProgress();
+
+if (!progress[email]) {
+    progress[email] = [];
+}
+
+function updateProgress() {
+    const completed = progress[email].length;
+
+    document.getElementById("lessonProgress").value = completed;
+
+    document.getElementById("progressText").textContent =
+        completed + " of 3 Lessons Completed";
+
+    for (let i = 1; i <= 3; i++) {
+        const button = document.getElementById("lesson" + i);
+
+        if (progress[email].includes(i)) {
+            button.textContent = "Completed ✓";
+            button.disabled = true;
+        }
+    }
+}
+
+function completeLesson(number) {
+    if (!progress[email].includes(number)) {
+        progress[email].push(number);
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(progress)
+        );
+
+        updateProgress();
+    }
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
+```

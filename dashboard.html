@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CodeWithRudra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+
+        <a href="index.html" class="logo auth-logo">
+            CodeWith<span>Rudra</span>
+        </a>
+
+        <div class="auth-card">
+
+            <div class="dashboard-icon">🎓</div>
+
+            <span class="tag">STUDENT DASHBOARD</span>
+
+            <h1>Welcome, <span id="studentName">Student</span>!</h1>
+
+            <p>Your learning journey starts here.</p>
+
+            <!-- Student Profile -->
+            <div class="dashboard-box">
+                <h3>👨‍🎓 Student Profile</h3>
+                <p id="studentEmail">Loading...</p>
+                <p>Account: Student</p>
+            </div>
+
+            <!-- My Courses -->
+            <h3 class="dashboard-title">My Learning</h3>
+
+            <div class="dashboard-box">
+                <h3>📚 My Programming Courses</h3>
+                <p>Choose a course and start learning.</p>
+
+                <div class="study-links">
+                    <a href="html-learning.html">🌐 HTML Learning →</a>
+                    <a href="css-learning.html">🎨 CSS Learning →</a>
+                    <a href="javascript-learning.html">⚡ JavaScript Learning →</a>
+                    <a href="python-learning.html">🐍 Python Learning →</a>
+                    <a href="cpp-learning.html">💻 C++ Learning →</a>
+                </div>
+            </div>
+
+            <!-- Study Materials -->
+            <div class="dashboard-box">
+                <h3>📖 Study Materials</h3>
+                <p>Access your subject-wise study materials.</p>
+
+                <div class="study-links">
+                    <a href="study-materials.html">
+                        📚 View All Study Materials →
+                    </a>
+                </div>
+            </div>
+
+            <!-- My Progress -->
+            <div class="dashboard-box">
+                <h3>🏆 My Progress</h3>
+
+                <p>📚 Completed Courses:
+                    <strong id="completedCourses">0</strong>
+                </p>
+
+                <p>🎯 Current Goal:
+                    <strong id="learningGoal">Start Learning</strong>
+                </p>
+
+                <p>📈 Learning Status:
+                    <strong id="learningStatus">Beginner</strong>
+                </p>
+
+                <progress id="courseProgress" value="0" max="100"></progress>
+
+                <p id="progressText">0% Completed</p>
+            </div>
+
+            <!-- Logout -->
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+        <p class="back-home">
+            <a href="index.html">← Back to Home</a>
+        </p>
+
+    </div>
+
+   <script type="module" src="dashboard.js"></script>
+
+</body>
+</html>
