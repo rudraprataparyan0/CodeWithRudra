@@ -627,3 +627,6 @@ footer p, footer > a:last-child {
         font-size: 27px;
     }
 }
+[hidden] {
+    display: none !important;
+}
