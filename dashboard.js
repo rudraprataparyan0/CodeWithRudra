@@ -1,4 +1,4 @@
-```javascript
+
 import { auth, db } from "./firebase.js";
 
 import {
@@ -10,10 +10,10 @@ import {
     doc,
     getDoc,
     setDoc,
-    updateDoc,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
+// Dashboard Elements
 const studentName = document.getElementById("studentName");
 const studentEmail = document.getElementById("studentEmail");
 const logoutBtn = document.getElementById("logoutBtn");
@@ -26,8 +26,51 @@ const progressText = document.getElementById("progressText");
 
 const courses = ["HTML", "CSS", "JavaScript", "Python", "C++"];
 
+// Load Student Information
+async function loadStudentData(user) {
+    const studentRef = doc(db, "students", user.uid);
+
+    const studentSnap = await getDoc(studentRef);
+
+    let studentData;
+
+    if (studentSnap.exists()) {
+        studentData = studentSnap.data();
+    } else {
+        studentData = {
+            name: user.displayName || "Student",
+            email: user.email || "",
+            createdAt: serverTimestamp()
+        };
+
+        await setDoc(studentRef, studentData);
+    }
+
+    const name = studentData.name || user.displayName || "Student";
+    const email = user.email || studentData.email || "Email unavailable";
+
+    if (studentName) {
+        studentName.textContent = name;
+    }
+
+    if (studentEmail) {
+        studentEmail.textContent = email;
+    }
+
+    console.log("Student Name:", name);
+    console.log("Student Email:", email);
+}
+
+// Load Learning Progress
 async function showProgress(uid) {
-    const progressRef = doc(db, "students", uid, "private", "progress");
+    const progressRef = doc(
+        db,
+        "students",
+        uid,
+        "private",
+        "progress"
+    );
+
     const progressSnap = await getDoc(progressRef);
 
     const studentProgress = progressSnap.exists()
@@ -38,7 +81,9 @@ async function showProgress(uid) {
         course => studentProgress[course] === true
     ).length;
 
-    const percentage = Math.round((completed / courses.length) * 100);
+    const percentage = Math.round(
+        (completed / courses.length) * 100
+    );
 
     let goal = "Start Learning";
     let status = "Beginner";
@@ -53,53 +98,69 @@ async function showProgress(uid) {
         status = "Advanced";
     }
 
-    completedCourses.textContent = completed;
-    learningGoal.textContent = goal;
-    learningStatus.textContent = status;
-    courseProgress.value = percentage;
-    progressText.textContent = percentage + "% Completed";
+    if (completedCourses) {
+        completedCourses.textContent = completed;
+    }
+
+    if (learningGoal) {
+        learningGoal.textContent = goal;
+    }
+
+    if (learningStatus) {
+        learningStatus.textContent = status;
+    }
+
+    if (courseProgress) {
+        courseProgress.value = percentage;
+    }
+
+    if (progressText) {
+        progressText.textContent = percentage + "% Completed";
+    }
 }
 
-onAuthStateChanged(auth, async function(user) {
+// Firebase Authentication Check
+onAuthStateChanged(auth, async (user) => {
+
     if (!user) {
         window.location.replace("auth.html");
         return;
     }
 
     try {
-        const studentRef = doc(db, "students", user.uid);
-        const studentSnap = await getDoc(studentRef);
+        // First load student information
+        await loadStudentData(user);
 
-        if (!studentSnap.exists()) {
-            await setDoc(studentRef, {
-                name: user.displayName || "Student",
-                email: user.email,
-                createdAt: serverTimestamp()
-            });
-        }
-
-        const studentData = studentSnap.exists()
-            ? studentSnap.data()
-            : { name: user.displayName || "Student", email: user.email };
-
-        studentName.textContent = studentData.name;
-        studentEmail.textContent = user.email;
-
+        // Then load progress
         await showProgress(user.uid);
 
+        console.log("Dashboard loaded successfully!");
+
     } catch (error) {
-        console.error("Dashboard error:", error);
-        alert("Unable to load dashboard. Please try again.");
+        console.error("Dashboard Error:", error);
+
+        if (studentName && studentName.textContent === "Loading...") {
+            studentName.textContent = "Unable to load";
+        }
+
+        if (studentEmail && studentEmail.textContent === "Loading...") {
+            studentEmail.textContent = "Unable to load";
+        }
+
+        alert("Unable to load student data. Please check Firebase.");
     }
 });
 
-logoutBtn.addEventListener("click", async function() {
-    try {
-        await signOut(auth);
-        window.location.replace("auth.html");
-    } catch (error) {
-        console.error(error);
-        alert("Logout failed. Please try again.");
-    }
-});
-```
+// Logout Function
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", async () => {
+        try {
+            await signOut(auth);
+            window.location.replace("auth.html");
+
+        } catch (error) {
+            console.error("Logout Error:", error);
+            alert("Logout failed. Please try again.");
+        }
+    });
+}
