@@ -37,6 +37,7 @@ function openLogin() {
 }
 
 function openSignup() {
+    console.log("OPEN SIGNUP FUNCTION RUNNING");
     loginForm.classList.add("hidden");
     signupForm.classList.remove("hidden");
     formTitle.textContent = "Create Account";
