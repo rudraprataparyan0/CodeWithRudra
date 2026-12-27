@@ -16,45 +16,63 @@ import {
 
 const loginForm = document.getElementById("loginForm");
 const signupForm = document.getElementById("signupForm");
+
 const showSignup = document.getElementById("showSignup");
 const showLogin = document.getElementById("showLogin");
-const authMessage = document.getElementById("authMessage");
 
+const authMessage = document.getElementById("authMessage");
 const formTitle = document.getElementById("formTitle");
 const formSubtitle = document.getElementById("formSubtitle");
 
+// Show message
 function showMessage(message, isError = false) {
+    if (!authMessage) return;
+
     authMessage.textContent = message;
     authMessage.className = isError ? "error" : "";
 }
 
+// Show ONLY Login Form
 function openLogin() {
+    loginForm.hidden = false;
+    signupForm.hidden = true;
+
     loginForm.classList.remove("hidden");
     signupForm.classList.add("hidden");
+
     formTitle.textContent = "Welcome Back!";
     formSubtitle.textContent = "Login to continue learning.";
+
     showMessage("");
 }
 
+// Show ONLY Signup Form
 function openSignup() {
-    console.log("OPEN SIGNUP FUNCTION RUNNING");
+    loginForm.hidden = true;
+    signupForm.hidden = false;
+
     loginForm.classList.add("hidden");
     signupForm.classList.remove("hidden");
+
     formTitle.textContent = "Create Account";
     formSubtitle.textContent = "Join CodeWithRudra today.";
+
     showMessage("");
 }
 
+// Signup button
 showSignup.addEventListener("click", (event) => {
     event.preventDefault();
     openSignup();
 });
 
+// Login button
 showLogin.addEventListener("click", (event) => {
     event.preventDefault();
     openLogin();
 });
 
+// Registration
 signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -79,16 +97,22 @@ signupForm.addEventListener("submit", async (event) => {
     }
 
     try {
-        const result = await createUserWithEmailAndPassword(auth, email, password);
+        const result = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
 
         await setDoc(doc(db, "students", result.user.uid), {
-            name,
+            name: name,
             email: result.user.email,
             createdAt: serverTimestamp()
         });
 
         signupForm.reset();
+
         await signOut(auth);
+
         openLogin();
         showMessage("Account created successfully! Please login.");
 
@@ -98,6 +122,7 @@ signupForm.addEventListener("submit", async (event) => {
     }
 });
 
+// Student Login
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -106,17 +131,21 @@ loginForm.addEventListener("submit", async (event) => {
 
     try {
         await signInWithEmailAndPassword(auth, email, password);
+
         window.location.href = "dashboard.html";
+
     } catch (error) {
         console.error("Login error:", error);
         showMessage("Incorrect email or password.", true);
     }
 });
-console.log("Signup button:", showSignup);
-console.log("Signup form:", signupForm);
 
+// Check Firebase session
 onAuthStateChanged(auth, (user) => {
     if (user) {
         console.log("Student session active:", user.email);
     }
 });
+
+// IMPORTANT: Open Login by default
+openLogin();
