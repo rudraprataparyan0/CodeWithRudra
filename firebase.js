@@ -1,4 +1,4 @@
-```javascript
+
 // Firebase SDK Imports
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
@@ -27,4 +27,3 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 
 console.log("Firebase Connected Successfully!");
-```
