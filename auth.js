@@ -111,6 +111,8 @@ loginForm.addEventListener("submit", async (event) => {
         showMessage("Incorrect email or password.", true);
     }
 });
+console.log("Signup button:", showSignup);
+console.log("Signup form:", signupForm);
 
 onAuthStateChanged(auth, (user) => {
     if (user) {
